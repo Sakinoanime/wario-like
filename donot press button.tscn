@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://6h1xyjsumwn7"]
+
+[ext_resource type="Script" uid="uid://58m38c4d4eu7" path="res://area_2d.gd" id="1_ljyls"]
+[ext_resource type="Texture2D" uid="uid://cq5fabomxxj5e" path="res://don't push.png" id="2_l5h66"]
+[ext_resource type="Script" uid="uid://dkdaqf21o0avm" path="res://text_edit.gd" id="3_w3xe5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43wew"]
+size = Vector2(220, 126)
+
+[node name="Node2D" type="Node2D" unique_id=1649647725]
+position = Vector2(422, 140)
+
+[node name="Label" type="Label" parent="." unique_id=1137200738]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "don't press the button!"
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=241825275]
+script = ExtResource("1_ljyls")
+
+[node name="Don\'tPush" type="Sprite2D" parent="Area2D" unique_id=1769563635]
+texture_filter = 1
+position = Vector2(94, 119)
+scale = Vector2(4.859375, 4.859375)
+texture = ExtResource("2_l5h66")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Don\'tPush" unique_id=2007770720]
+position = Vector2(0.82315063, 3.7041802)
+scale = Vector2(0.2057878, 0.2057878)
+shape = SubResource("RectangleShape2D_43wew")
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=115774520]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "you lost!"
+script = ExtResource("3_w3xe5")
+
+[connection signal="input_event" from="Area2D" to="TextEdit" method="_on_area_2d_input_event"]
