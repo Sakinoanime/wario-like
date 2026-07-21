@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://r5bft03pxe3c"]
+
+[ext_resource type="Script" uid="uid://boeg1xkccw7na" path="res://ui.gd" id="1_27fn8"]
+[ext_resource type="Texture2D" uid="uid://cq5fabomxxj5e" path="res://don't push.png" id="1_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://bqnjdit1pf016" path="res://icon.svg" id="2_27fn8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3xd07"]
+font_size = 100
+
+[node name="UI" type="Control" unique_id=368479018]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_27fn8")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1762583405]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 172.0
+offset_right = 447.0
+offset_bottom = 236.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("1_m6e0p")
+texture_pressed = ExtResource("2_27fn8")
+
+[node name="Label" type="Label" parent="." unique_id=2007351346]
+visible = false
+layout_mode = 0
+offset_left = 280.0
+offset_top = 60.0
+offset_right = 815.0
+offset_bottom = 207.0
+text = "you lost :C"
+label_settings = SubResource("LabelSettings_3xd07")
+autowrap_mode = 2
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
